@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knitting-pattern-adapter"
+version = "1.0.0"
+description = "Python CLI for adapting knitting patterns to different gauges, yarn weights, or sizes."
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+knit-adapt = "knitting_pattern_adapter.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

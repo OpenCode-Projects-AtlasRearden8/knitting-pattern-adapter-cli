@@ -1,0 +1,11 @@
+{
+  "name": "Lacy crewneck",
+  "description": "A simple lacy crewneck",
+  "gauge": {"stitches_per_inch": 4.0, "rows_per_inch": 4.0},
+  "measurements": {"width_in": 40, "height_in": 60},
+  "sections": [
+    {"name": "Ribbing", "stitches": 24, "rows": 8},
+    {"name": "Body", "stitches": 200, "rows": 120},
+    {"name": "Sleeves", "stitches": 60, "rows": 140}
+  ]
+}
