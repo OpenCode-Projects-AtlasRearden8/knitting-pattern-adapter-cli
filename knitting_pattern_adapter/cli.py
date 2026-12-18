@@ -1,11 +1,10 @@
 """Entry point and CLI for the knitting pattern adapter."""
 
 import argparse
-import json
 import os
 import sys
 
-from .core import adapt, load_spec, render_json, render_markdown, resolve_target, YARN_WEIGHTS, YARDS_PER_SQ_IN
+from .core import adapt, load_spec, render_json, render_markdown, resolve_target, YARN_WEIGHTS
 from .explain import explain
 
 
@@ -82,8 +81,8 @@ def main(argv=None):
     # Optionally request LLM explanation
     if args.explain:
         try:
-            exc = explain(result, args.endpoint, args.model)
-            print("\n--- LLM explanation ---\n%s" % exc)
+            explanation = explain(result, args.endpoint, args.model)
+            print("\n--- LLM explanation ---\n%s" % explanation)
         except Exception as exc:
             print("LLM explanation skipped: %s" % exc, file=sys.stderr)
 

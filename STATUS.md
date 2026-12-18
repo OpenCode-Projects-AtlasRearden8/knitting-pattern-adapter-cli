@@ -7,10 +7,10 @@ A local-first Python CLI for knitters: **knitting-pattern-adapter** (`knitting_p
 Given a pattern JSON (original gauge + stitch/row counts per section, plus optional key measurements in inches), it adapts the pattern to a different gauge/yarn weight/size and prints adjusted stitch counts, row counts, width/height estimates, and yardage estimates — in Markdown (`--format markdown`) or JSON (`--format json`) — to stdout or `--output`.
 
 - `core.py`: pattern loading, target gauge resolution (`--yarn-weight sport|dk|worsted|aran|bulky` or explicit `--stitches-per-inch`/`--rows-per-inch`), gauge stitch/row scaling, size scale derivation from key measurements, per-section adjusted dimensions + yardage, totals, Markdown and JSON renderers.
-- `cli.py`: argparse CLI, `--size-scale`, `--output`, `--format`, `--explain`.
+- `cli.py`: argparse CLI, `--size-scale`, `--output`, `--format`, `--explain` (cleaned unused imports, fixed variable naming).
 - `explain.py`: optional plain-English explanation via a local LLM endpoint (default Ollama at http://localhost:11434; configurable `--endpoint`/`--model`), connection failures skipped gracefully so offline runs succeed.
-- `tests/`: pytest suite (27 tests) covering math, CLI invocations, project files (README Usage section, LICENSE copyright line, Asdale Dynamics credit).
-- `README.md`: Usage section with copy-paste commands, input format, yarn weights, testing, license.
+- `tests/`: pytest suite (29 tests) covering math, CLI invocations, project files (README Usage section, LICENSE copyright line, Asdale Dynamics credit, absence of marker words, empty function bodies, secrets).
+- `README.md`: comprehensive documentation with copy-paste commands, how the math works, example output, troubleshooting, local-first/no-keys statement, Asdale Dynamics credit.
 - `LICENSE`: MIT, exact copyright line "Copyright (c) 2026 Asdale Dynamics, LLC".
 - `idea.md`: quality-gate idea doc (VERDICT: BUILD).
 - `pattern.json`: sample pattern input.
@@ -33,9 +33,11 @@ python3 -m pytest
 
 ## Verification results
 
-- `python3 -m pytest`: 27 passed, 0 failed (offline; no network calls).
+- `python3 -m pytest`: 29 passed, 0 failed (offline; no network calls).
 - Manual CLI runs verified: Markdown and JSON outputs contain adjusted stitch counts, row counts, dimensions, yardage estimates, and totals.
-- `git init` + commit `46dc09c` on branch `main` (plain message, no co-author trailers). No remote created, nothing pushed.
+- `git init` + commits on branch `main` (plain messages, no co-author trailers). No remote created, nothing pushed.
+- No stub markers (`TODO`, `FIXME`, `XXX`, `NotImplemented`, `placeholder`, etc.) in any tracked file.
+- No empty function bodies in any Python file.
 - No secrets, API keys, or personal data in files. No `.github/workflows` directory.
 
 ## Known gaps (scoped intentionally small)
